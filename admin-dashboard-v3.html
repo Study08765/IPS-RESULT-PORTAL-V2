@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPS ERP Admin Dashboard</title><style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+display:flex;
+background:#eef3fb;
+}
+
+.sidebar{
+width:250px;
+height:100vh;
+background:#0b3d91;
+color:white;
+position:fixed;
+left:0;
+top:0;
+padding:20px;
+overflow:auto;
+z-index:10;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+padding:12px;
+margin:8px 0;
+border-radius:8px;
+transition:.3s;
+}
+
+.sidebar a:hover{
+background:rgba(255,255,255,.2);
+}
+
+.main{
+margin-left:250px;
+width:100%;
+padding:20px;
+}
+
+.header{
+background:linear-gradient(135deg,#ffffff,#f3f8ff);
+padding:22px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.12);
+margin-bottom:20px;
+border:1px solid #d9e7ff;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:linear-gradient(135deg,#ffffff,#eef5ff);
+padding:25px;
+border-radius:20px;
+box-shadow:0 12px 30px rgba(0,0,0,.15);
+text-align:center;
+cursor:pointer;
+transition:.35s;
+border:1px solid #d9e7ff;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 18px 40px rgba(11,61,145,.25);
+}
+
+.card h2{
+color:#0b3d91;
+margin-bottom:10px;
+font-size:22px;
+}
+
+.card p{
+color:#666;
+font-size:14px;
+}
+
+.settings-card{
+grid-column:1/-1;
+text-align:left;
+cursor:default;
+}
+
+.settings-card:hover{
+transform:none;
+}
+
+.settings-card h2{
+text-align:center;
+font-size:25px;
+}
+
+.settings-card .subtitle{
+text-align:center;
+margin-bottom:20px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:15px;
+}
+
+.form-group label{
+display:block;
+font-weight:bold;
+margin-bottom:8px;
+color:#183b70;
+}
+
+.form-group select{
+width:100%;
+padding:13px;
+border:1px solid #cbd8ea;
+border-radius:9px;
+font-size:16px;
+background:white;
+}
+
+.save-btn{
+width:100%;
+margin-top:18px;
+padding:14px;
+background:#0b3d91;
+color:white;
+border:0;
+border-radius:10px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.save-btn:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
+
+.current-info{
+margin-top:18px;
+padding:14px;
+background:#e8f5e9;
+border:1px solid #b7dfbd;
+border-radius:10px;
+color:#17652b;
+text-align:center;
+font-weight:bold;
+}
+
+.status-message{
+margin-top:12px;
+text-align:center;
+font-weight:bold;
+}
+
+.menuBtn{
+display:none;
+color:#0b3d91;
+font-size:28px;
+cursor:pointer;
+}
+
+@media(max-width:768px){
+.sidebar{
+left:-250px;
+transition:.3s;
+}
+
+.sidebar.active{
+left:0;
+}
+
+.main{
+margin-left:0;
+}
+
+.menuBtn{
+display:block;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+}
+</style></head><body><div class="sidebar"><h2>IPS ERP</h2><a href="#">🏠 Dashboard</a>
+<a href="viewstudents_v2.html">👨‍🎓 Students</a>
+<a href="student-management.html">🎓 Student Management</a>
+<a href="staff-management.html">👨‍🏫 Staff</a>
+<a href="result-control.html">📊 Results</a>
+<a href="notice.html">📢 Notice</a>
+<a href="countdown.html">⏳ Countdown</a>
+<a href="index.html">🌐 Portal</a>
+<a href="login.html">🚪 Logout</a>
+
+</div><div class="main"><div class="header"><span class="menuBtn" onclick="toggleMenu()">☰</span>
+
+<div>
+<h1>🏫 IPS PUBLIC SCHOOL</h1>
+<p>Administrator Dashboard</p>
+</div><div>👤 Admin</div></div><div class="cards"><!-- CURRENT EXAM SETTINGS --><div class="card settings-card"><h2>⚙️ Current Exam Settings</h2><p class="subtitle">
+Set the examination currently running in the school
+</p><div class="form-grid"><div class="form-group">
+<label for="currentExam">Current Examination</label><select id="currentExam">
+<option value="Quarterly Examination">Quarterly Examination</option>
+<option value="Half Yearly Examination">Half Yearly Examination</option>
+<option value="Annual Examination">Annual Examination</option>
+<option value="Unit Test">Unit Test</option>
+</select>
+</div><div class="form-group">
+<label for="currentSession">Current Session</label><select id="currentSession">
+<option value="2026-27">2026-27</option>
+<option value="2027-28">2027-28</option>
+<option value="2028-29">2028-29</option>
+<option value="2029-30">2029-30</option>
+</select>
+</div></div><button class="save-btn" id="saveCurrentExam">
+💾 Save Current Exam Settings
+</button><div class="current-info" id="currentExamInfo">
+Loading Current Exam Settings...
+</div><div class="status-message" id="examSettingsMessage"></div></div><div class="card" onclick="location.href='viewstudents_v2.html'">
+<h2>👨‍🎓 Students</h2>
+<p>View & Manage Students</p>
+</div><div class="card" onclick="location.href='student-management.html'">
+<h2>🎓 Student Management</h2>
+<p>Add / Edit / Delete Students</p>
+</div><div class="card" onclick="location.href='staff-management.html'">
+<h2>👨‍🏫 Staff</h2>
+<p>Add / View Staff</p>
+</div><div class="card" onclick="location.href='result-control.html'">
+<h2>📊 Results</h2>
+<p>Publish / Hide Result</p>
+</div><div class="card" onclick="location.href='notice.html'">
+<h2>📢 Notice</h2>
+<p>School Notice</p>
+</div><div class="card" onclick="location.href='countdown.html'">
+<h2>⏳ Countdown</h2>
+<p>Result Countdown</p>
+</div><div class="card" id="releaseAdmitCard">
+<h2 id="releaseAdmitText">🎫 Release Admit Card</h2>
+<p>Release / Hide Student Admit Card</p>
+</div><div class="card" onclick="location.href='index.html'">
+<h2>🌐 Result Portal</h2>
+<p>Open Website</p>
+</div><div class="card" id="maintenanceOn">
+<h2>🔴 Maintenance ON</h2>
+<p>Close Student Portal</p>
+</div><div class="card" id="maintenanceOff">
+<h2>🟢 Maintenance OFF</h2>
+<p>Open Student Portal</p>
+</div></div>
+</div><script type="module" src="admin-dashboard-v3.js"></script><script>
+function toggleMenu(){
+document.querySelector(".sidebar").classList.toggle("active");
+}
+
+const today = new Date();
+
+document.querySelector(".header p").innerHTML =
+"Administrator Dashboard • " +
+today.toLocaleDateString();
+</script></body>
+  </html>
