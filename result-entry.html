@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPS Result Entry</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f4f9;
+ color:#222;
+}
+.header{
+ background:#0b3d91;
+ color:white;
+ padding:18px;
+ text-align:center;
+ font-size:23px;
+ font-weight:bold;
+}
+.container{
+ max-width:1200px;
+ margin:20px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:18px;
+ border-radius:12px;
+ box-shadow:0 3px 12px #0002;
+ margin-bottom:18px;
+}
+.controls{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+label{font-weight:bold;font-size:14px}
+select,input{
+ width:100%;
+ padding:11px;
+ margin-top:6px;
+ border:1px solid #ccc;
+ border-radius:7px;
+ font-size:15px;
+}
+button{
+ border:0;
+ padding:12px 16px;
+ border-radius:7px;
+ background:#0b3d91;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+ margin-top:12px;
+}
+button:disabled{opacity:.5}
+.green{background:#168344}
+.red{background:#c62828}
+.tableWrap{overflow-x:auto}
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:700px;
+ background:white;
+}
+th,td{
+ border:1px solid #ddd;
+ padding:9px;
+ text-align:center;
+}
+th{
+ background:#e8eef9;
+}
+td input{
+ min-width:75px;
+ margin:0;
+ text-align:center;
+}
+.name{text-align:left;min-width:150px}
+.status{
+ padding:12px;
+ margin-top:12px;
+ border-radius:7px;
+ background:#eef3ff;
+}
+.search{
+ max-width:350px;
+ margin-bottom:12px;
+}
+@media(max-width:650px){
+ .controls{grid-template-columns:1fr}
+ .container{padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+IPS PUBLIC SCHOOL AHIRORI HARDOI
+<br>
+<span style="font-size:17px">RESULT ENTRY SYSTEM</span>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h3>Exam Selection</h3>
+
+<div class="controls">
+
+<div>
+<label>Examination</label>
+<select id="examType">
+<option value="Quarterly Examination">Quarterly Examination</option>
+<option value="Half Yearly Examination">Half Yearly Examination</option>
+<option value="Annual Examination">Annual Examination</option>
+<option value="Unit Test">Unit Test</option>
+</select>
+</div>
+
+<div>
+<label>Academic Session</label>
+<select id="session">
+<option>2026-27</option>
+<option>2027-28</option>
+<option>2028-29</option>
+</select>
+</div>
+
+<div>
+<label>Class</label>
+<select id="classSelect">
+<option value="">Select Class</option>
+<option value="1">Class 1</option>
+<option value="2">Class 2</option>
+<option value="3">Class 3</option>
+<option value="4">Class 4</option>
+<option value="5">Class 5</option>
+<option value="6">Class 6</option>
+<option value="7">Class 7</option>
+<option value="8">Class 8</option>
+</select>
+</div>
+
+</div>
+
+<button id="loadBtn">LOAD STUDENTS & SUBJECTS</button>
+
+<div id="status" class="status">
+Select Exam, Session and Class.
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Student Marks Entry</h3>
+
+<input id="searchStudent" class="search"
+placeholder="Search Student Name / Roll Number">
+
+<div class="tableWrap">
+
+<table id="marksTable">
+
+<thead id="tableHead">
+<tr><th>Students will appear here</th></tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+</div>
+
+<button id="saveAllBtn" class="green">
+💾 SAVE ALL RESULTS
+</button>
+
+</div>
+
+</div>
+
+<script type="module" src="result-entry.js"></script>
+
+</body>
+</html>
