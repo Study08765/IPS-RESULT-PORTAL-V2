@@ -717,7 +717,7 @@ async function createAdmitCard(
                             student.Class || ""
                         )}
                     </div>
-                                  )}
+                                  
                     </div>
                 </div>
                 <!-- EXAMINATION SCHEDULE -->
