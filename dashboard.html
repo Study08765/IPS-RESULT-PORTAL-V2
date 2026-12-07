@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPS PUBLIC SCHOOL Dashboard</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#edf3fb;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* HEADER */
+.header{
+    background:linear-gradient(135deg,#082f75,#1565c0);
+    color:white;
+    padding:13px 16px;
+    box-shadow:0 3px 12px #0002;
+}
+
+.header-inner{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.header h2{font-size:20px}
+.header p{font-size:12px;margin-top:4px}
+.admin-info{text-align:right;font-size:12px}
+
+/* STATISTICS */
+.stats{
+    max-width:1200px;
+    margin:10px auto;
+    padding:0 10px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:9px;
+}
+
+.stat-card{
+    background:white;
+    padding:12px 5px;
+    text-align:center;
+    border-radius:12px;
+    box-shadow:0 2px 8px #0001;
+    min-width:0;
+}
+
+.stat-card h2{
+    color:#0b3d91;
+    font-size:21px;
+    overflow-wrap:anywhere;
+}
+
+.stat-card p{
+    font-size:11px;
+    margin-top:5px;
+    color:#555;
+}
+
+/* MAIN GRID */
+.container{
+    max-width:1200px;
+    margin:10px auto;
+    padding:0 10px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    border-radius:13px;
+    padding:12px;
+    box-shadow:0 3px 10px #0001;
+    min-width:0;
+    overflow:hidden;
+}
+
+.card h3{
+    color:#0b3d91;
+    font-size:15px;
+    margin-bottom:10px;
+    padding-bottom:7px;
+    border-bottom:1px solid #edf0f5;
+}
+
+.card p{
+    font-size:12px;
+    color:#555;
+    line-height:1.5;
+}
+
+/* BUTTONS */
+.btn{
+    display:block;
+    width:100%;
+    padding:10px 8px;
+    margin:7px 0;
+    background:linear-gradient(135deg,#0b3d91,#1565c0);
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    border:0;
+    border-radius:8px;
+    text-align:center;
+    cursor:pointer;
+}
+
+.btn:active{opacity:.8}
+.btn:disabled{opacity:.5;cursor:wait}
+
+input,select,textarea{
+    width:100%;
+    padding:9px;
+    margin:5px 0;
+    border:1px solid #ccd4e0;
+    border-radius:7px;
+    font-size:13px;
+    background:white;
+}
+
+textarea{resize:vertical}
+
+label{
+    display:block;
+    font-size:12px;
+    font-weight:bold;
+    margin-top:7px;
+    color:#444;
+}
+
+.status{
+    background:#eef3ff;
+    padding:9px;
+    border-radius:7px;
+    margin-top:8px;
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+
+.pdfClassBtn{
+    background:#168344;
+    color:white;
+    border:0;
+    padding:9px 12px;
+    border-radius:7px;
+    cursor:pointer;
+    font-size:12px;
+    margin:4px;
+}
+
+.pdfClassBtn:disabled{
+    opacity:.6;
+    cursor:wait;
+}
+
+.pdf-card{grid-column:1/-1}
+
+/* DEVELOPER */
+.developer{
+    max-width:1200px;
+    margin:10px auto;
+    padding:10px;
+    text-align:center;
+}
+
+.developer img{
+    width:65px;
+    height:65px;
+    object-fit:cover;
+    border-radius:50%;
+    border:3px solid #0b3d91;
+}
+
+.developer h3{
+    font-size:14px;
+    color:#0b3d91;
+    margin-top:5px;
+}
+
+.developer p{
+    font-size:11px;
+    margin-top:3px;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+
+    .header{padding:12px}
+    .header h2{font-size:17px}
+
+    .stats{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:7px;
+        margin:8px auto;
+    }
+
+    .stat-card{padding:9px 4px}
+    .stat-card h2{font-size:18px}
+
+    .container{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:8px;
+        padding:0 8px;
+        margin:8px auto;
+    }
+
+    .card{padding:10px}
+    .card h3{font-size:13px}
+
+    .btn{
+        font-size:11px;
+        padding:9px 5px;
+    }
+
+    input,select,textarea{
+        font-size:12px;
+        padding:8px;
+    }
+
+    .pdf-card{grid-column:1/-1}
+}
+
+@media(max-width:360px){
+
+    .header h2{font-size:15px}
+
+    .container{
+        gap:6px;
+        padding:0 6px;
+    }
+
+    .stat-card h2{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+if(localStorage.getItem("adminLogin")!="yes"){
+    location.href="login.html";
+}
+</script>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-inner">
+        <div>
+            <h2>🏫 IPS PUBLIC SCHOOL</h2>
+            <p>Administrator Control Panel</p>
+        </div>
+
+        <div class="admin-info">
+            <b>👤 ADMIN</b>
+            <p id="todayDate"></p>
+        </div>
+    </div>
+</div>
+
+<!-- STATISTICS -->
+<div class="stats">
+
+    <div class="stat-card">
+        <h2 id="totalStudents">0</h2>
+        <p>👨‍🎓 Students</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="topper">Loading...</h2>
+        <p>🏆 School Topper</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="publishStatus">Loading...</h2>
+        <p>📊 Result Status</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="currentSession">2026-27</h2>
+        <p>📅 Session</p>
+    </div>
+
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div class="container">
+
+    <!-- RESULT CONTROL -->
+    <div class="card">
+        <h3>📢 Result Control</h3>
+
+        <button class="btn" onclick="publishResult()">
+            🟢 Publish Result
+        </button>
+
+        <button class="btn" style="background:#dc3545" onclick="hideResult()">
+            🔴 Hide Result
+        </button>
+
+        <p>Status: <span id="publishStatusText">Loading...</span></p>
+
+        <button class="btn" id="maintenanceOn" style="background:#ff9800">
+            🚧 Maintenance ON
+        </button>
+
+        <button class="btn" id="maintenanceOff" style="background:#4caf50">
+            ✅ Maintenance OFF
+        </button>
+    </div>
+
+    <!-- PORTAL SETTINGS -->
+    <div class="card">
+        <h3>⚙️ Portal Settings</h3>
+
+        <label>Exam Title</label>
+        <input type="text" id="examTitle" placeholder="Exam Title">
+
+        <label>Academic Session</label>
+        <input type="text" id="sessionTitle" placeholder="Session">
+
+        <button class="btn" onclick="savePortalSettings()">
+            💾 Save Settings
+        </button>
+    </div>
+
+    <!-- ADMIT CARD -->
+    <div class="card">
+        <h3>🎫 Admit Card</h3>
+
+        <button class="btn" onclick="toggleAdmitCard()">
+            🎫 Release / Hide Admit Card
+        </button>
+
+        <p id="admitStatus">Loading...</p>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="card">
+        <h3>⏳ Result Countdown</h3>
+
+        <label>Countdown Date</label>
+        <input type="date" id="countdownDate">
+
+        <label>Countdown Time</label>
+        <input type="time" id="countdownTime">
+
+        <button class="btn" onclick="saveCountdown()">
+            💾 Save Countdown
+        </button>
+
+        <button class="btn" onclick="enableCountdown()">
+            🟢 Enable Countdown
+        </button>
+
+        <button class="btn" onclick="disableCountdown()">
+            🔴 Disable Countdown
+        </button>
+
+        <p id="countdownStatus"></p>
+    </div>
+
+    <!-- NOTICE BOARD -->
+    <div class="card">
+        <h3>📢 Notice Board</h3>
+
+        <textarea id="noticeText" rows="4"
+            placeholder="Write School Notice..."></textarea>
+
+        <button class="btn" onclick="saveNotice()">
+            💾 Save Notice
+        </button>
+    </div>
+
+    <!-- RESULT ENTRY -->
+    <div class="card">
+        <h3>📝 Result Entry</h3>
+
+        <p>Create, Edit & Update Student Results</p>
+
+        <a class="btn" href="result-entry.html">
+            📝 Create / Edit Result
+        </a>
+    </div>
+
+    <!-- RESULT PDF -->
+    <div class="card pdf-card">
+        <h3>📥 Class Wise Result PDF Download</h3>
+
+        <p>Download Complete Class Result in A4 Portrait PDF</p>
+
+        <label>Select Examination</label>
+
+        <select id="pdfExam">
+            <option value="">Select Examination</option>
+            <option value="Quarterly Examination">Quarterly Examination</option>
+            <option value="Half Yearly Examination">Half Yearly Examination</option>
+            <option value="Annual Examination">Annual Examination</option>
+            <option value="Unit Test">Unit Test</option>
+        </select>
+
+        <label>Select Academic Session</label>
+
+        <select id="pdfSession">
+            <option value="2026-27">2026-27</option>
+            <option value="2027-28">2027-28</option>
+            <option value="2028-29">2028-29</option>
+        </select>
+
+        <button class="btn" onclick="loadResultPDFClasses()">
+            🔍 SEARCH AVAILABLE RESULTS
+        </button>
+
+        <div id="pdfStatus" class="status">
+            Select Examination and Session.
+        </div>
+
+        <div id="pdfClassButtons"
+             style="display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:10px">
+        </div>
+    </div>
+
+    <!-- PORTAL MANAGEMENT -->
+    <div class="card">
+        <h3>🛠️ Portal Management</h3>
+
+        <a class="btn" href="student-management.html">
+            🎓 Student Management
+        </a>
+
+        <a class="btn" href="index.html">
+            📄 Result Portal
+        </a>
+
+        <a class="btn" href="staff-management.html">
+            👨‍🏫 Staff Management
+        </a>
+    </div>
+
+</div>
+
+<!-- DEVELOPER -->
+<div class="developer">
+
+    <img src="developer.png" alt="Developer">
+
+    <h3>A. K. Singh Chandel</h3>
+
+    <p>Developer & Administrator</p>
+    <p><b>IPS RESULT PORTAL V2</b></p>
+
+</div>
+
+<script type="module" src="dashboard.js"></script>
+
+<script>
+document.getElementById("todayDate").innerHTML =
+new Date().toLocaleDateString("en-IN");
+</script>
+
+</body>
+  </html>
