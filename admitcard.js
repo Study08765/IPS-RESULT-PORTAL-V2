@@ -2353,30 +2353,6 @@ ${bulkContainer.innerHTML}
     }
 
 };
-            `✅ ${total} Admit Cards ready for printing.`;
-
-    }
-    catch(error){
-
-        console.error(error);
-
-        alert(
-            "Print error:\n" +
-            error.message
-        );
-
-    }
-    finally{
-
-        downloadAllBtn.disabled =
-            false;
-
-        printAllBtn.disabled =
-            false;
-
-    }
-
-};
 
 
 // =====================================================
