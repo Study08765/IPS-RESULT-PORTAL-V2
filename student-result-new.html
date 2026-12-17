@@ -399,7 +399,13 @@ function renderResult(student, records, exam, session) {
     const full = getSubjectFull(subject);
     calculatedTotal += obtained;
     calculatedFull += full;
-    rows += `<tr><td>${escapeHTML(name)}</td><td>${full}</td><td><strong>${obtained}</strong></td></tr>`;
+    const subjectFail = full > 0 && (obtained / full) * 100 < 33;
+
+rows += `<tr>
+<td>${escapeHTML(name)}</td>
+<td>${full}</td>
+<td><strong>${obtained}${subjectFail ? ' (F)' : ''}</strong></td>
+</tr>`;
   });
 
   const total = Number(student.total) || calculatedTotal;
