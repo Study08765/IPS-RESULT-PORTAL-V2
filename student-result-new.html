@@ -412,7 +412,13 @@ rows += `<tr>
   const fullTotal = Number(student.fullTotal) || calculatedFull;
   const percentage = getPercentage(student).toFixed(2);
   const rank = calculateRank(records, student);
-  const resultText = student.result || "PASS";
+  const failedSubjects = subjects.filter(subject => {
+  const full = getSubjectFull(subject);
+  const obtained = getSubjectObtained(subject);
+  return full > 0 && (obtained / full) * 100 < 33;
+}).length;
+
+const resultText = failedSubjects > 2 ? "FAIL" : "PASS";
   const grade = student.grade || "-";
   const isPass = clean(resultText) === "pass";
 
